@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>添加账单 - 小账簿</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#4a6545",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#30312e",
+                        "on-tertiary-container": "#621b18",
+                        "tertiary-fixed-dim": "#ffb3ac",
+                        "on-secondary-fixed": "#082007",
+                        "tertiary": "#98443e",
+                        "surface-container-highest": "#e4e2de",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#eae8e4",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#a8d0ae",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#7a2e29",
+                        "on-error-container": "#93000a",
+                        "on-background": "#1b1c1a",
+                        "surface-container": "#efeeea",
+                        "primary": "#42664b",
+                        "secondary-container": "#c9e8bf",
+                        "tertiary-fixed": "#ffdad6",
+                        "on-surface-variant": "#424842",
+                        "on-secondary-fixed-variant": "#334d2f",
+                        "on-tertiary-fixed": "#3f0204",
+                        "background": "#fbf9f5",
+                        "surface-container-low": "#f5f3ef",
+                        "outline": "#727971",
+                        "inverse-primary": "#a8d0ae",
+                        "primary-fixed": "#c3edc9",
+                        "surface": "#fbf9f5",
+                        "outline-variant": "#c2c8bf",
+                        "surface-bright": "#fbf9f5",
+                        "primary-container": "#7fa686",
+                        "on-primary-fixed-variant": "#2a4e34",
+                        "secondary-fixed-dim": "#b1cfa7",
+                        "on-primary-container": "#173b23",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#ccebc2",
+                        "on-surface": "#1b1c1a",
+                        "on-secondary-container": "#4f6a49",
+                        "surface-dim": "#dbdad6",
+                        "tertiary-container": "#e58078",
+                        "inverse-on-surface": "#f2f0ed",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e4e2de",
+                        "surface-tint": "#42664b",
+                        "on-primary-fixed": "#00210d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "gutter-card": "12px",
+                        "margin-page": "20px",
+                        "stack-md": "16px",
+                        "stack-lg": "24px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Be Vietnam Pro"],
+                        "amount-lg-mobile": ["Plus Jakarta Sans"],
+                        "display-amount": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "body-md": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "amount-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "display-amount": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { -webkit-tap-highlight-color: transparent; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-panel { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 0.5px solid rgba(255, 255, 255, 0.4); }
+        .numpad-btn:active { transform: scale(0.95); transition: transform 0.05s ease; background-color: var(--color-surface-container-high); }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        .cursor-blink { animation: blink 1s step-end infinite; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-background flex items-center justify-between px-margin-page h-16 max-w-md mx-auto left-0 right-0">
+<button class="text-on-surface hover:bg-surface-container-low transition-colors rounded-full p-2 -ml-2">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-on-background">添加账单</h1>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 mt-16 pb-[380px] max-w-md mx-auto w-full px-margin-page flex flex-col gap-stack-lg">
+<!-- Segmented Control -->
+<div class="flex p-1 bg-surface-container-low rounded-xl mt-4 relative">
+<!-- Active Indicator (Sliding background) -->
+<div class="absolute left-1 top-1 bottom-1 w-[calc(50%-4px)] bg-surface-container-lowest rounded-lg shadow-sm transition-transform duration-300 ease-in-out" id="segment-indicator"></div>
+<button class="flex-1 py-2 relative z-10 text-center font-body-lg text-body-lg text-tertiary-container font-semibold transition-colors duration-200" id="btn-expense" onclick="switchTab('expense')">支出</button>
+<button class="flex-1 py-2 relative z-10 text-center font-body-lg text-body-lg text-on-surface-variant transition-colors duration-200" id="btn-income" onclick="switchTab('income')">收入</button>
+</div>
+<!-- Amount Display -->
+<div class="flex flex-col items-center justify-center py-6">
+<div class="flex items-baseline gap-1 text-tertiary-container" id="amount-container">
+<span class="font-headline-md text-headline-md">¥</span>
+<span class="font-display-amount text-display-amount" id="display-value">0.00</span>
+<div class="w-0.5 h-8 bg-tertiary-container cursor-blink ml-1" id="cursor-indicator"></div>
+</div>
+</div>
+<!-- Category Grid -->
+<div class="grid grid-cols-4 gap-y-6 gap-x-2">
+<!-- Categories mapped from requirements -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-tertiary-container/10 flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-tertiary-container" data-icon="restaurant" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">餐饮</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="directions_bus">directions_bus</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">交通</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="shopping_bag">shopping_bag</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">购物</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="sports_esports">sports_esports</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">娱乐</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="home">home</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">住房</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="local_hospital">local_hospital</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">医疗</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="school">school</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">学习</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="more_horiz">more_horiz</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">其他</span>
+</div>
+</div>
+<!-- Input Fields (Bento-style layout) -->
+<div class="grid grid-cols-2 gap-3 mt-4">
+<div class="col-span-2 bg-surface-container-low rounded-xl p-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-outline" data-icon="edit_note">edit_note</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-on-surface font-body-md text-body-md placeholder:text-outline-variant p-0" placeholder="添加备注..." type="text"/>
+</div>
+<button class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between text-left">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-sm" data-icon="calendar_today">calendar_today</span>
+<span class="font-body-md text-body-md text-on-surface">今天</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-sm" data-icon="expand_more">expand_more</span>
+</button>
+<button class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between text-left">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-body-md text-body-md text-on-surface">支付宝</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-sm" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</main>
+<!-- Numpad & Save Area -->
+<div class="fixed bottom-0 left-0 right-0 w-full bg-surface-container-lowest shadow-[0px_-4px_20px_rgba(66,102,75,0.04)] rounded-t-2xl px-4 pt-4 pb-8 max-w-md mx-auto z-40">
+<div class="grid grid-cols-4 gap-2 h-64">
+<!-- Numbers -->
+<button class="numpad-btn font-headline-md text-headline-md text-on-surface rounded-xl flex items-center justify-center bg-surface-container-low">1</button>
+<button class="numpad-btn font-headline-md text-headline-md text-on-surface rounded-xl flex items-center justify-center bg-surface-container-low">2</button>
+<button class="numpad-btn font-headline-md text-headline-md text-on-surface rounded-xl flex items-center justify-center bg-surface-container-low">3</button>
+<button class="numpad-btn rounded-xl flex items-center justify-center bg-surface-container-low text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="backspace">backspace</span>
+</button>
+<button class="numpad-btn font-headline-md text-headline-md text-on-surface rounded-xl flex items-center justify-center bg-surface-container-low">4</button>
+<button class="numpad-btn font-headline-md text-headline-md text-on-surface rounded-xl flex items-center justify-center bg-surface-container-low">5</button>
+<button class="numpad-btn font-headline-md text-headline-md text-on-surface rounded-xl flex items-center justify-center bg-surface-container-low">6</button>
+<button class="numpad-btn font-headline-md text-headline-md text-on-surface rounded-xl flex items-center justify-center bg-surface-container-low text-primary">+</button>
+<button class="numpad-btn font-headline-md text-headline-md text-on-surface rounded-xl flex items-center justify-center bg-surface-container-low">7</button>
+<button class="numpad-btn font-headline-md text-headline-md text-on-surface rounded-xl flex items-center justify-center bg-surface-container-low">8</button>
+<button class="numpad-btn font-headline-md text-headline-md text-on-surface rounded-xl flex items-center justify-center bg-surface-container-low">9</button>
+<button class="numpad-btn font-headline-md text-headline-md text-on-surface rounded-xl flex items-center justify-center bg-surface-container-low text-primary">-</button>
+<button class="numpad-btn font-headline-md text-headline-md text-on-surface rounded-xl flex items-center justify-center bg-surface-container-low">.</button>
+<button class="numpad-btn font-headline-md text-headline-md text-on-surface rounded-xl flex items-center justify-center bg-surface-container-low">0</button>
+<!-- Save Button spans 2 columns -->
+<button class="col-span-2 rounded-xl flex items-center justify-center bg-primary-container text-on-primary-container shadow-sm active:scale-95 transition-transform duration-100">
+<span class="font-body-lg text-body-lg font-semibold">保存</span>
+</button>
+</div>
+</div>
+<script>
+        function switchTab(tab) {
+            const indicator = document.getElementById('segment-indicator');
+            const btnExpense = document.getElementById('btn-expense');
+            const btnIncome = document.getElementById('btn-income');
+            const amountContainer = document.getElementById('amount-container');
+            const cursor = document.getElementById('cursor-indicator');
+
+            if (tab === 'expense') {
+                indicator.style.transform = 'translateX(0)';
+                btnExpense.classList.add('text-tertiary-container', 'font-semibold');
+                btnExpense.classList.remove('text-on-surface-variant');
+                btnIncome.classList.add('text-on-surface-variant');
+                btnIncome.classList.remove('text-primary-container', 'font-semibold');
+                
+                amountContainer.classList.add('text-tertiary-container');
+                amountContainer.classList.remove('text-primary-container');
+                cursor.classList.add('bg-tertiary-container');
+                cursor.classList.remove('bg-primary-container');
+            } else {
+                indicator.style.transform = 'translateX(100%)';
+                btnIncome.classList.add('text-primary-container', 'font-semibold');
+                btnIncome.classList.remove('text-on-surface-variant');
+                btnExpense.classList.add('text-on-surface-variant');
+                btnExpense.classList.remove('text-tertiary-container', 'font-semibold');
+                
+                amountContainer.classList.add('text-primary-container');
+                amountContainer.classList.remove('text-tertiary-container');
+                cursor.classList.add('bg-primary-container');
+                cursor.classList.remove('bg-tertiary-container');
+            }
+        }
+    </script>
+</body></html>

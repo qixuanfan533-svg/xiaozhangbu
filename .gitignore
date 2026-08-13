@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.pnpm-store/
+.tools/
+*.zip
+*.apk
+*.apk.idsig
+*.log
+*.tsbuildinfo
+android/.gradle/
+android/local.properties
+android/**/build/
+android/captures/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

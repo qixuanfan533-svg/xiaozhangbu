@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>小账簿 - 首页</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#4a6545",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#30312e",
+                    "on-tertiary-container": "#621b18",
+                    "tertiary-fixed-dim": "#ffb3ac",
+                    "on-secondary-fixed": "#082007",
+                    "tertiary": "#98443e",
+                    "surface-container-highest": "#e4e2de",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-container-high": "#eae8e4",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#a8d0ae",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#7a2e29",
+                    "on-error-container": "#93000a",
+                    "on-background": "#1b1c1a",
+                    "surface-container": "#efeeea",
+                    "primary": "#42664b",
+                    "secondary-container": "#c9e8bf",
+                    "tertiary-fixed": "#ffdad6",
+                    "on-surface-variant": "#424842",
+                    "on-secondary-fixed-variant": "#334d2f",
+                    "on-tertiary-fixed": "#3f0204",
+                    "background": "#fbf9f5",
+                    "surface-container-low": "#f5f3ef",
+                    "outline": "#727971",
+                    "inverse-primary": "#a8d0ae",
+                    "primary-fixed": "#c3edc9",
+                    "surface": "#fbf9f5",
+                    "outline-variant": "#c2c8bf",
+                    "surface-bright": "#fbf9f5",
+                    "primary-container": "#7fa686",
+                    "on-primary-fixed-variant": "#2a4e34",
+                    "secondary-fixed-dim": "#b1cfa7",
+                    "on-primary-container": "#173b23",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#ccebc2",
+                    "on-surface": "#1b1c1a",
+                    "on-secondary-container": "#4f6a49",
+                    "surface-dim": "#dbdad6",
+                    "tertiary-container": "#e58078",
+                    "inverse-on-surface": "#f2f0ed",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#e4e2de",
+                    "surface-tint": "#42664b",
+                    "on-primary-fixed": "#00210d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "gutter-card": "12px",
+                    "margin-page": "20px",
+                    "stack-md": "16px",
+                    "stack-lg": "24px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Be Vietnam Pro"],
+                    "amount-lg-mobile": ["Plus Jakarta Sans"],
+                    "display-amount": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "body-md": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                    "amount-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "display-amount": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Hide scrollbar for smooth UI */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        body {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .ambient-shadow {
+            box-shadow: 0px 4px 20px rgba(66, 102, 75, 0.04);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md pb-[80px]">
+<!-- TopAppBar -->
+<header class="bg-background dark:bg-background fixed top-0 w-full z-50 flat no shadows flex items-center justify-between px-margin-page h-16 w-full max-w-7xl mx-auto">
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-full p-2 active:scale-95 duration-100 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">小账簿</h1>
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-full p-2 active:scale-95 duration-100 flex items-center justify-center relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-margin-page pt-20 flex flex-col gap-stack-lg">
+<!-- Featured Card: Balance Summary -->
+<section class="bg-surface-container-lowest rounded-xl p-6 ambient-shadow flex flex-col gap-stack-md border-[0.5px] border-surface-variant">
+<div class="flex flex-col gap-stack-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">本月余额</span>
+<span class="font-display-amount text-display-amount text-on-surface">¥3,280.00</span>
+</div>
+<div class="flex items-center gap-stack-md pt-stack-sm">
+<div class="flex items-center gap-2 flex-1">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[16px]" data-icon="arrow_downward">arrow_downward</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">本月收入</span>
+<span class="font-body-lg text-body-lg text-on-surface">¥8,000.00</span>
+</div>
+</div>
+<div class="w-[1px] h-8 bg-surface-variant"></div>
+<div class="flex items-center gap-2 flex-1 pl-stack-sm">
+<div class="w-8 h-8 rounded-full bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined text-[16px]" data-icon="arrow_upward">arrow_upward</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">本月支出</span>
+<span class="font-body-lg text-body-lg text-on-surface">¥4,720.00</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Today's Transactions -->
+<section class="flex flex-col gap-stack-md">
+<div class="flex items-center justify-between">
+<h2 class="font-label-sm text-label-sm uppercase text-outline tracking-wider">今日消费</h2>
+<button class="font-label-sm text-label-sm text-primary hover:text-primary-container transition-colors">查看全部</button>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<!-- Transaction: Food -->
+<div class="bg-surface-container-lowest rounded-xl p-4 ambient-shadow flex items-center justify-between border-[0.5px] border-surface-variant active:scale-[0.98] transition-transform duration-200 cursor-pointer">
+<div class="flex items-center gap-gutter-card">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface">餐饮</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">12:30</span>
+</div>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">-¥45.00</span>
+</div>
+<!-- Transaction: Transport -->
+<div class="bg-surface-container-lowest rounded-xl p-4 ambient-shadow flex items-center justify-between border-[0.5px] border-surface-variant active:scale-[0.98] transition-transform duration-200 cursor-pointer">
+<div class="flex items-center gap-gutter-card">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="directions_bus">directions_bus</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface">交通</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">08:45</span>
+</div>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">-¥12.00</span>
+</div>
+<!-- Transaction: Shopping -->
+<div class="bg-surface-container-lowest rounded-xl p-4 ambient-shadow flex items-center justify-between border-[0.5px] border-surface-variant active:scale-[0.98] transition-transform duration-200 cursor-pointer">
+<div class="flex items-center gap-gutter-card">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface">购物</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">15:20</span>
+</div>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">-¥128.00</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<div class="fixed bottom-24 right-margin-page z-40">
+<button aria-label="快速记一笔" class="w-14 h-14 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center shadow-md active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-[28px]" data-icon="add">add</span>
+</button>
+</div>
+<!-- BottomNavBar -->
+<nav class="bg-surface dark:bg-surface-container-low shadow-sm fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe z-50 rounded-t-xl md:hidden">
+<!-- Active Tab: 首页 -->
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-fixed-dim text-on-primary-container dark:text-on-primary-fixed-variant rounded-full px-5 py-1 hover:text-primary dark:hover:text-primary-fixed active:scale-98 transition-transform duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="home" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm mt-1">首页</span>
+</a>
+<!-- Inactive Tab: 账单 -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1 hover:text-primary dark:hover:text-primary-fixed active:scale-98 transition-transform duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-sm text-label-sm mt-1">账单</span>
+</a>
+<!-- Inactive Tab: 分析 -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1 hover:text-primary dark:hover:text-primary-fixed active:scale-98 transition-transform duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="analytics">analytics</span>
+<span class="font-label-sm text-label-sm mt-1">分析</span>
+</a>
+<!-- Inactive Tab: 我的 -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1 hover:text-primary dark:hover:text-primary-fixed active:scale-98 transition-transform duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm mt-1">我的</span>
+</a>
+</nav>
+<!-- Desktop Navigation Cluster (Hidden on mobile) -->
+<nav class="hidden md:flex fixed top-0 right-margin-page h-16 items-center gap-6 z-50">
+<a class="font-body-lg text-body-lg text-primary font-semibold border-b-2 border-primary pb-1" href="#">首页</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors" href="#">账单</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors" href="#">分析</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors" href="#">我的</a>
+</nav>
+</body></html>
